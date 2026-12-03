@@ -12,10 +12,10 @@ const links = [
 ---
 <header class="site-header">
   <div class="bar">
-    <a href="/" class="logo" aria-label="DRSCC home"><img src="/drscc-logo.png" alt="DRSCC" width="188" height="30" /></a>
+    <a href="/" class="logo" aria-label="DRSCC home"><img src="/drscc-logo-cobalt.png" alt="DRSCC" width="188" height="30" /></a>
     <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
     <label for="nav-toggle" class="burger" aria-label="Open menu">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FDF6E0" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1D3A8F" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
     </label>
     <nav aria-label="Main">
       {links.map(([label, href]) => (
@@ -27,15 +27,15 @@ const links = [
 </header>
 
 <style>
-  .site-header { background: var(--navy); font-family: var(--head); border-bottom: 1px solid #2B3868; position: sticky; top: 0; z-index: 50; }
+  .site-header { background: #FFFFFF; font-family: var(--head); border-bottom: 1px solid #E3E7F1; position: sticky; top: 0; z-index: 50; }
   .bar { max-width: 1280px; margin: 0 auto; padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .logo img { height: 30px; width: auto; }
   nav { display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
-  nav a { text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 0; border-bottom: 2px solid transparent; color: var(--cream); }
-  nav a:hover, nav a.is-active { color: var(--tan); }
+  nav a { text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 0; border-bottom: 2px solid transparent; color: var(--cobalt); }
+  nav a:hover { border-bottom-color: rgba(29, 58, 143, .35); }
   nav a.is-active { border-bottom-color: var(--tan); }
-  nav a.ai { border: 1.5px solid var(--tan); color: var(--tan); font-weight: 700; font-size: 13px; padding: 11px 20px; border-radius: 999px; }
-  nav a.ai:hover { background: rgba(221, 178, 135, .12); }
+  nav a.ai { border: 1.5px solid var(--cobalt); color: var(--cobalt); font-weight: 700; font-size: 13px; padding: 11px 20px; border-radius: 999px; }
+  nav a.ai:hover { background: var(--cobalt); color: #FFFFFF; }
   .nav-toggle, .burger { display: none; }
   @media (max-width: 1100px) {
     .bar { padding: 18px 20px; }
