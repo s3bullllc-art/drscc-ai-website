@@ -21,15 +21,15 @@ import Base from '../layouts/Base.astro';
     <p class="eb" style="color:#8C5E2E">01 · Training</p>
     <h2 class="h2" style="color:#1E2856;margin-bottom:40px">Classes that stick in the field</h2>
     <div class="row">
-      <div class="phl" style="height:220px;border-radius:18px">Photo: compliance class in session</div>
+      <p class="rn">01</p>
       <div><h3 class="t3">Compliance Classes</h3><p style="margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A3F55">Classes that teach contractors risk management best practices.</p><a class="cta" href="/contact">Join now →</a></div>
     </div>
     <div class="row">
-      <div class="phl" style="height:220px;border-radius:18px">Photo: small group, two-hour session</div>
+      <p class="rn">02</p>
       <div><h3 class="t3">Two-Hour Sessions</h3><p style="margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A3F55">Focused sessions on OSHA regulations, safety protocols and risk management strategies.</p><a class="cta" href="/contact">Sign up →</a></div>
     </div>
     <div class="row">
-      <div class="phl" style="height:220px;border-radius:18px">Photo: contractors gathered around a plan</div>
+      <p class="rn">03</p>
       <div><h3 class="t3">Proactive Approach</h3><p style="margin:0 0 18px;font-size:17px;line-height:1.6;color:#3A3F55">Training that gives contractors the knowledge they need before they deploy.</p><a class="cta" href="/training-approach">Get started →</a></div>
     </div>
   </div>
@@ -66,7 +66,7 @@ import Base from '../layouts/Base.astro';
 <section id="setup" style="background:#1E2856;color:#FDF6E0;padding:0 0 104px">
   <div class="wrap">
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:center;border-top:1px solid #34437A;padding-top:96px">
-      <div class="ph" style="height:360px;border-radius:20px">Photo: crew setting up cones and signage in a work zone</div>
+      <img src="/media/roof-crew.jpg" alt="Roofer in a safety harness working on a metal roof" loading="lazy" style="height:360px;border-radius:20px;width:100%;object-fit:cover" />
       <div>
         <p class="eb" style="color:#DDB287">04 · Setup procedures</p>
         <h2 class="h2">Work zones set up right</h2>
@@ -83,7 +83,9 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <style>
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;align-items:center;padding:36px 0;border-top:1px solid #E6D9BF}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:40px;align-items:start;padding:36px 0;border-top:1px solid #E6D9BF}
+.rn{margin:0;font:800 64px/1 var(--head);color:#DDB287}
+@media (max-width:640px){.row{grid-template-columns:1fr;gap:12px}.rn{font-size:44px}}
 .t3{margin:0 0 10px;font:700 28px var(--head);color:#1E2856}
 .cta{color:#1E2856;font:700 14px var(--head);letter-spacing:.08em;text-transform:uppercase}
 .chip{color:#FDF6E0;text-decoration:none;border:1px solid #34437A;border-radius:999px;padding:12px 22px;font-size:16px}

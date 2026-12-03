@@ -13,12 +13,9 @@ import Base from '../layouts/Base.astro';
         <a class="btn2" href="/contact">Talk to our team</a>
       </div>
     </div>
-    <figure style="margin:0">
-      <div class="ph" style="aspect-ratio:4/3;border-radius:22px;position:relative;flex-direction:column;gap:14px">
-        <span style="width:76px;height:76px;border-radius:50%;background:#DDB287;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#121936"></path></svg></span>
-        Bulldog intro video, framed with rounded corners
-      </div>
-      <figcaption style="margin-top:12px;font-size:14px;color:#9AA2C4">Plays muted on loop. Sound on click.</figcaption>
+    <figure class="hero-video">
+      <video id="bulldog" src="/media/bulldog.mp4" poster="/media/bulldog-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="DRSCC bulldog intro video"></video>
+      <button type="button" id="sound" class="sound" aria-pressed="false">Sound on</button>
     </figure>
   </div>
   <div class="wrap" style="margin-top:64px">
@@ -49,7 +46,7 @@ import Base from '../layouts/Base.astro';
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px">
       <article style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-        <div class="phl" style="height:200px">Photo: classroom training session</div>
+        <img src="/media/classroom.jpg" alt="Instructor leading a training session" loading="lazy" style="height:200px;width:100%;object-fit:cover" />
         <div style="padding:28px;display:flex;flex-direction:column;gap:12px;flex:1">
           <p style="margin:0;font:800 14px var(--head);color:#8C5E2E">01</p>
           <h3 style="margin:0;font:700 24px var(--head);color:#1E2856">Training Programs</h3>
@@ -58,7 +55,7 @@ import Base from '../layouts/Base.astro';
         </div>
       </article>
       <article style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-        <div class="phl" style="height:200px">Photo: inspector walking a work zone</div>
+        <img src="/media/roof-crew.jpg" alt="Roofer in a safety harness working on a metal roof" loading="lazy" style="height:200px;width:100%;object-fit:cover" />
         <div style="padding:28px;display:flex;flex-direction:column;gap:12px;flex:1">
           <p style="margin:0;font:800 14px var(--head);color:#8C5E2E">02</p>
           <h3 style="margin:0;font:700 24px var(--head);color:#1E2856">Inspection Services</h3>
@@ -67,7 +64,7 @@ import Base from '../layouts/Base.astro';
         </div>
       </article>
       <article style="background:#FFFFFF;border-radius:20px;overflow:hidden;display:flex;flex-direction:column">
-        <div class="phl" style="height:200px">Photo: supervisor reviewing a safety plan</div>
+        <img src="/media/team-tablet.jpg" alt="Crew in hard hats reviewing a plan on a tablet" loading="lazy" style="height:200px;width:100%;object-fit:cover;object-position:center 30%" />
         <div style="padding:28px;display:flex;flex-direction:column;gap:12px;flex:1">
           <p style="margin:0;font:800 14px var(--head);color:#8C5E2E">03</p>
           <h3 style="margin:0;font:700 24px var(--head);color:#1E2856">Compliance Solutions</h3>
@@ -99,14 +96,14 @@ import Base from '../layouts/Base.astro';
   <div class="wrap">
     <p class="eb" style="color:#8C5E2E">Who you'll work with</p>
     <h2 class="h2" style="color:#1E2856;margin-bottom:48px">Meet our leadership</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px">
+    <div class="leaders">
       <article>
-        <div class="ph" style="aspect-ratio:16/10;border-radius:20px;flex-direction:column;gap:12px"><span style="width:60px;height:60px;border-radius:50%;background:#DDB287;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#121936"></path></svg></span>Intro video: Thomas Warder</div>
+        <video class="leader-video" src="/media/thomas-warder.mp4" poster="/media/thomas-warder-poster.jpg" controls playsinline preload="none" aria-label="Intro video: Thomas Warder"></video>
         <h3 style="margin:22px 0 4px;font:700 26px var(--head);color:#1E2856">Thomas Warder</h3>
         <p style="margin:0;font-size:16px;color:#5B4A33">Partner &amp; Senior Consultant Specialist</p>
       </article>
       <article>
-        <div class="ph" style="aspect-ratio:16/10;border-radius:20px;flex-direction:column;gap:12px"><span style="width:60px;height:60px;border-radius:50%;background:#DDB287;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#121936"></path></svg></span>Intro video: Clyde Odems</div>
+        <video class="leader-video" src="/media/clyde-odems.mp4" poster="/media/clyde-odems-poster.jpg" controls playsinline preload="none" aria-label="Intro video: Clyde Odems"></video>
         <h3 style="margin:22px 0 4px;font:700 26px var(--head);color:#1E2856">Clyde Odems</h3>
         <p style="margin:0;font-size:16px;color:#5B4A33">Partner &amp; Contractor Specialist</p>
       </article>
@@ -128,7 +125,26 @@ import Base from '../layouts/Base.astro';
 </section>
 </Base>
 
+<script>
+  const v = document.getElementById('bulldog');
+  const b = document.getElementById('sound');
+  if (v && b) {
+    b.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (!v.muted) v.play();
+      b.textContent = v.muted ? 'Sound on' : 'Sound off';
+      b.setAttribute('aria-pressed', String(!v.muted));
+    });
+  }
+</script>
+
 <style>
+  .hero-video { margin: 0; position: relative; }
+  .hero-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; display: block; background: #34437A; }
+  .sound { position: absolute; right: 16px; bottom: 16px; background: rgba(18, 25, 54, .8); color: #FDF6E0; border: 1px solid #DDB287; border-radius: 999px; padding: 10px 18px; font: 700 13px var(--head); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .sound:hover { background: #121936; }
+  .leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 320px)); gap: 32px; }
+  .leader-video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; display: block; background: #34437A; }
   .stat { padding: 32px 32px 40px; border-left: 1px solid #34437A; }
   .stat:first-child { padding-left: 0; border-left: 0; }
   @media (max-width: 820px) {
