@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/ect", "destination": "/training-approach", "permanent": true },
+    { "source": "/ojf", "destination": "/our-story", "permanent": true }
+  ]
+}

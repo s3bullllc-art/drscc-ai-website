@@ -1,0 +1,36 @@
+/* Cool Draft 2 palette */
+:root {
+  --navy: #1E2856;
+  --midnight: #121936;
+  --steel: #34437A;
+  --cream: #FDF6E0;
+  --sand: #F3E7CF;
+  --tan: #DDB287;
+  --bronze: #8C5E2E;
+  --ember: #E3703A;
+  --ink: #0F1430;
+  --head: 'Albert Sans', sans-serif;
+  --body: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--body); background: var(--navy); color: var(--ink); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--tan); outline-offset: 3px; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+@media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+.eb { margin: 0 0 16px; font: 700 13px var(--head); letter-spacing: .16em; text-transform: uppercase; }
+.h2 { margin: 0; font: 800 clamp(30px, 3.4vw, 46px)/1.05 var(--head); text-transform: uppercase; }
+
+.btn { display: inline-block; background: var(--tan); color: var(--midnight); text-decoration: none; font: 700 14px var(--head); letter-spacing: .08em; text-transform: uppercase; padding: 16px 28px; border-radius: 999px; }
+.btn2 { display: inline-block; border: 1.5px solid var(--tan); color: var(--tan); text-decoration: none; font: 700 14px var(--head); letter-spacing: .08em; text-transform: uppercase; padding: 15px 28px; border-radius: 999px; }
+.btn:hover { background: #e8c49f; }
+.btn2:hover { background: rgba(221, 178, 135, .12); }
+
+/* Photo and video placeholders until real media arrives */
+.ph { background: var(--steel); color: #C9CDE0; display: flex; align-items: center; justify-content: center; text-align: center; font: 500 14px var(--body); padding: 16px; }
+.phl { background: #E6D9BF; color: #5B4A33; display: flex; align-items: center; justify-content: center; text-align: center; font: 500 14px var(--body); padding: 16px; }
